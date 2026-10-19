@@ -49,6 +49,11 @@
       "source": "/my-work/",
       "destination": "/projects",
       "permanent": true
+    },
+    {
+      "source": "/review",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJY-7NX77PZogROU24JsDfWtw",
+      "permanent": false
     }
   ]
 }
