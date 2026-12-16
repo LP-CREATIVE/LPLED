@@ -205,6 +205,98 @@
         }
         .pulse { animation: pulse 2s infinite; }
 
+
+        /* ===== Dynamic homepage (2026-12) ===== */
+        .hero { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); background: #0b1120; }
+        .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        #hero-video { opacity: 0; transition: opacity 1.2s ease; }
+        #hero-video.playing { opacity: 1; }
+        .hero-shade { position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(90deg, rgba(11,17,32,.92) 0%, rgba(11,17,32,.7) 45%, rgba(11,17,32,.15) 100%),
+                        linear-gradient(0deg, rgba(11,17,32,.9) 0%, transparent 35%); }
+        @media (max-width: 767px) { .hero-shade { background: linear-gradient(0deg, rgba(11,17,32,.95) 10%, rgba(11,17,32,.55) 100%); } }
+        .hero-title { text-shadow: 0 4px 30px rgba(0,0,0,.4); letter-spacing: -0.02em; }
+        .hero .max-w-3xl > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+        .hero .max-w-3xl > *:nth-child(2) { animation-delay: .12s; }
+        .hero .max-w-3xl > *:nth-child(3) { animation-delay: .24s; }
+        .hero .max-w-3xl > *:nth-child(4) { animation-delay: .36s; }
+        .hero .max-w-3xl > *:nth-child(5) { animation-delay: .48s; }
+        @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+        .live-pill { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1rem; border-radius: 999px;
+            background: rgba(247,95,63,.15); border: 1px solid rgba(247,95,63,.45); color: #fdbba5;
+            font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #f75f3f; box-shadow: 0 0 0 0 rgba(247,95,63,.8); animation: blip 1.6s infinite; }
+        @keyframes blip { 70% { box-shadow: 0 0 0 10px rgba(247,95,63,0); } 100% { box-shadow: 0 0 0 0 rgba(247,95,63,0); } }
+        .cta-ghost { border: 2px solid rgba(255,255,255,.7); color: #fff; transition: all .3s ease; }
+        .cta-ghost:hover { background: #fff; color: #111827; transform: translateY(-2px); }
+        .scroll-cue { position: absolute; left: 50%; bottom: 28px; z-index: 10; width: 26px; height: 42px; margin-left: -13px;
+            border: 2px solid rgba(255,255,255,.6); border-radius: 14px; }
+        .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s infinite; }
+        @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+        /* LED ticker */
+        .ticker { overflow: hidden; background: #05070d; border-top: 1px solid rgba(247,95,63,.35); border-bottom: 1px solid rgba(247,95,63,.35);
+            background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 4px 4px; }
+        .ticker-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+        .ticker:hover .ticker-track { animation-play-state: paused; }
+        .ticker-set { display: flex; }
+        .ticker-set span { padding: 1.05rem 2.2rem; color: #fa8066; font-weight: 800; font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+            text-shadow: 0 0 8px rgba(247,95,63,.7), 0 0 22px rgba(247,95,63,.35); position: relative; }
+        .ticker-set span::after { content: '\2605'; position: absolute; right: -.45rem; color: rgba(255,255,255,.35); text-shadow: none; }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* Stats */
+        .stat-num { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; line-height: 1; margin-bottom: .6rem;
+            background: linear-gradient(135deg, #fff 30%, #fa8066); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-variant-numeric: tabular-nums; }
+        .stat-label { color: rgba(255,255,255,.65); font-size: .95rem; }
+
+        /* Photo cards */
+        .photo-card { position: relative; display: block; border-radius: 1.25rem; overflow: hidden; min-height: 420px; color: #fff; background: #111827;
+            box-shadow: 0 10px 30px rgba(0,0,0,.15); transform: translateZ(0); }
+        .photo-card-sm { min-height: 340px; }
+        .photo-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+        .photo-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,7,13,.95) 0%, rgba(5,7,13,.45) 45%, transparent 75%); transition: opacity .4s; }
+        .photo-card:hover .photo-card-img { transform: scale(1.08); }
+        .photo-card-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.6rem; transition: transform .4s ease; }
+        .photo-card:hover .photo-card-body { transform: translateY(-6px); }
+        .photo-card-tag { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff;
+            background: #e04829; padding: .3rem .7rem; border-radius: 999px; margin-bottom: .7rem; }
+        .photo-card-link { display: inline-block; margin-top: .9rem; color: #fa8066; font-weight: 700; font-size: .9rem; }
+        .photo-card.fade-up { transform: translateY(30px); }
+        .photo-card.fade-up.visible { transform: none; }
+
+        /* Value band */
+        .value-band { background: #0b1120; }
+        .glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(90px); opacity: .35; pointer-events: none; }
+        .glow-a { background: #e04829; top: -200px; left: -160px; animation: drift 14s ease-in-out infinite alternate; }
+        .glow-b { background: #1d4ed8; bottom: -240px; right: -160px; opacity: .25; animation: drift 18s ease-in-out infinite alternate-reverse; }
+        @keyframes drift { to { transform: translate(120px, 60px); } }
+        .value-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 1.25rem; padding: 2.2rem 1.6rem;
+            backdrop-filter: blur(8px); transition: transform .35s ease, border-color .35s ease, background .35s ease; }
+        .value-card:hover { transform: translateY(-8px); border-color: rgba(247,95,63,.6); background: rgba(255,255,255,.08); }
+        .value-card .feature-icon { transition: transform .5s ease; }
+        .value-card:hover .feature-icon { transform: rotate(-8deg) scale(1.08); }
+
+        /* Process */
+        .process { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; position: relative; text-align: left; }
+        .process::before { content: ''; position: absolute; top: 26px; left: 4%; right: 4%; height: 2px; background: linear-gradient(90deg, #e04829, #fa8066, #e04829); opacity: .35; }
+        .process-step { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.4rem 1.2rem; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+        .process-step:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(224,72,41,.15); border-color: #fa8066; }
+        .process-num { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; margin: -2.4rem 0 .9rem;
+            background: linear-gradient(135deg, #e04829, #f75f3f); color: #fff; font-weight: 800; box-shadow: 0 6px 18px rgba(224,72,41,.4); }
+        .process-step h3 { font-weight: 800; font-size: 1.15rem; margin-bottom: .35rem; }
+        .process-step p { color: #6b7280; font-size: .9rem; line-height: 1.45; }
+        @media (max-width: 900px) { .process { grid-template-columns: 1fr 1fr; row-gap: 2.6rem; } .process::before { display: none; } }
+        @media (max-width: 520px) { .process { grid-template-columns: 1fr; } }
+
+        /* Nav shrinks on scroll */
+        nav.scrolled { box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .fade-up { opacity: 1 !important; transform: none !important; }
+        }
+
         /* Slider styling */
         input[type="range"] {
             accent-color: #f75f3f;
@@ -243,75 +335,92 @@
     <main id="main">
 
     <!-- Hero Section -->
-    <section class="relative flex items-center justify-center mt-[72px] overflow-hidden" style="min-height: 75vh;">
-        <div id="hero-slideshow" class="absolute inset-0 z-0" aria-hidden="true">
-            <img width="900" height="1200" src="images/projects/coppellfball.webp" srcset="images/projects/coppellfball-800.webp 800w, images/projects/coppellfball.webp 900w" sizes="100vw" fetchpriority="high" class="hero-slide active" alt="Coppell ISD football LED video scoreboard" style="object-position: center 25%">
-            <img width="647" height="1400" data-src="images/projects/keller.webp" class="hero-slide" alt="Keller ISD football stadium LED video board" style="object-position: center 45%">
-            <img width="1200" height="900" data-src="images/projects/cedarhill.webp" data-srcset="images/projects/cedarhill-800.webp 800w, images/projects/cedarhill.webp 1200w" sizes="100vw" class="hero-slide" alt="Cedar Hill ISD football LED video board" style="object-position: center 25%">
-            <img width="1125" height="930" data-src="images/projects/coppellbball.webp" data-srcset="images/projects/coppellbball-800.webp 800w, images/projects/coppellbball.webp 1125w" sizes="100vw" class="hero-slide" alt="Coppell ISD basketball LED video board" style="object-position: center 45%">
-            <img width="1200" height="1083" data-src="images/projects/rdalebaseball.webp" data-srcset="images/projects/rdalebaseball-800.webp 800w, images/projects/rdalebaseball.webp 1200w" sizes="100vw" class="hero-slide" alt="Riverdale High School baseball LED scoreboard" style="object-position: center 45%">
-            <img width="1400" height="1050" data-src="images/projects/siegelbaseaball.webp" data-srcset="images/projects/siegelbaseaball-800.webp 800w, images/projects/siegelbaseaball.webp 1400w" sizes="100vw" class="hero-slide" alt="Siegel High School baseball LED scoreboard" style="object-position: center 45%">
-            <img width="1050" height="1400" data-src="images/projects/rdalesoftball.webp" data-srcset="images/projects/rdalesoftball-800.webp 800w, images/projects/rdalesoftball.webp 1050w" sizes="100vw" class="hero-slide" alt="Riverdale High School softball LED scoreboard" style="object-position: center 45%">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-[#1f2937]/50 to-black/70 z-[1]"></div>
+    <section class="hero relative flex items-center mt-[72px] overflow-hidden">
+        <img width="1280" height="720" src="images/hero-poster-v3.webp" fetchpriority="high" alt="" aria-hidden="true" class="hero-media">
+        <video class="hero-media" id="hero-video" muted loop playsinline preload="none" data-src="/media/hero-reel-v3.mp4" aria-hidden="true"></video>
+        <div class="hero-shade"></div>
 
-        <div class="relative z-10 max-w-5xl mx-auto text-center px-6 py-20">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                LED Scoreboards &amp; Video Boards <br><span class="gradient-text">in Tennessee</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">
-                High-quality LED scoreboards and displays for schools, stadiums, churches, and businesses — with professional installation and top-tier service.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-                <a href="/quote" class="cta-button px-10 py-4 rounded-full text-lg font-bold pulse inline-block">
-                    Get Your Free Quote &rarr;
-                </a>
-                <a href="#products" class="cta-outline px-10 py-4 rounded-full text-lg font-bold inline-block border-white text-white hover:bg-white hover:text-black">
-                    View Products
-                </a>
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-6 py-20">
+            <div class="max-w-3xl">
+                <div class="live-pill mb-6"><span class="live-dot"></span> Amplify Your Gameday Experience</div>
+                <h1 class="hero-title text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white mb-6 leading-[1.05]">
+                    LED Scoreboards &amp; Video Boards <span class="gradient-text">in Tennessee</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-9 max-w-2xl">
+                    Custom LED video boards for schools, churches, and businesses &mdash; built, installed, and powered by our own game-day software.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 mb-9">
+                    <a href="/quote" class="cta-button px-10 py-4 rounded-full text-lg font-bold pulse inline-block text-center">
+                        Get Your Free Quote &rarr;
+                    </a>
+                    <a href="/projects" class="cta-ghost px-10 py-4 rounded-full text-lg font-bold inline-block text-center">
+                        See Our Installs
+                    </a>
+                </div>
+                <div class="flex flex-wrap gap-6 text-gray-200 text-sm">
+                    <span class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Professional Installation</span>
+                    <span class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Multi-Year Warranty</span>
+                    <span class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> 24/7 Support</span>
+                </div>
             </div>
-            <div class="flex flex-wrap justify-center gap-6 text-gray-300 text-sm">
-                <span class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Professional Installation</span>
-                <span class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Multi-Year Warranty</span>
-                <span class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> 24/7 Support</span>
+        </div>
+        <a href="#stats" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- School ticker -->
+    <div class="ticker" aria-label="Schools running LPLED boards">
+        <div class="ticker-track">
+            <div class="ticker-set">
+                <span>Siegel Stars</span><span>Seymour Eagles</span><span>Friendship Christian Commanders</span><span>Gordonsville Tigers</span><span>Jackson County Blue Devils</span><span>Smith County Owls</span><span>Riverdale Warriors</span>
             </div>
+            <div class="ticker-set" aria-hidden="true">
+                <span>Siegel Stars</span><span>Seymour Eagles</span><span>Friendship Christian Commanders</span><span>Gordonsville Tigers</span><span>Jackson County Blue Devils</span><span>Smith County Owls</span><span>Riverdale Warriors</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <section id="stats" class="py-16 px-6 bg-[#0b1120] text-white">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="fade-up"><div class="stat-num" data-count="10">10</div><div class="stat-label">Boards installed across Tennessee</div></div>
+            <div class="fade-up"><div class="stat-num" data-count="1150" data-suffix=" ft&sup2;">1,150 ft&sup2;</div><div class="stat-label">Our largest board &mdash; Siegel, 50&prime; &times; 23&prime;</div></div>
+            <div class="fade-up"><div class="stat-num" data-count="5">5</div><div class="stat-label">Sports on our own control software</div></div>
+            <div class="fade-up"><div class="stat-num" data-count="24" data-suffix="/7">24/7</div><div class="stat-label">Support, every game night</div></div>
         </div>
     </section>
 
     <!-- Products Section -->
-    <section id="products" class="py-20 px-6 bg-white text-gray-900">
+    <section id="products" class="py-24 px-6 bg-white text-gray-900">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Our Products</h2>
-            <p class="text-center text-gray-500 mb-14 text-lg max-w-2xl mx-auto">From outdoor stadium scoreboards to indoor video walls, we have the perfect LED solution for your needs.</p>
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 fade-up">Our Products</h2>
+            <p class="text-center text-gray-500 mb-14 text-lg max-w-2xl mx-auto fade-up">From outdoor stadium video boards to indoor gym displays &mdash; every one of these is a real LPLED install.</p>
 
-            <div class="grid md:grid-cols-3 gap-8 fade-up">
-                <a href="/quote" class="product-card rounded-2xl overflow-hidden bg-white border border-gray-100 block">
-                    <div class="h-56 bg-gradient-to-br from-amber-500/10 to-amber-700/10 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-amber-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
-                    </div>
-                    <div class="p-6 text-center">
-                        <h3 class="text-xl font-bold mb-2">LED Scoreboards</h3>
-                        <p class="text-gray-500 text-sm">Stadium-grade scoreboards for football, basketball, baseball, softball, and soccer.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <a href="/football-scoreboards" class="photo-card fade-up">
+                    <img width="1160" height="878" loading="lazy" decoding="async" src="images/projects/siegelfball2.webp" srcset="images/projects/siegelfball2-800.webp 800w, images/projects/siegelfball2.webp 1160w" sizes="(min-width: 768px) 33vw, 100vw" alt="Siegel High School stadium LED video board" class="photo-card-img">
+                    <div class="photo-card-body">
+                        <span class="photo-card-tag">Outdoor</span>
+                        <h3 class="text-2xl font-bold mb-1">Stadium Video Boards</h3>
+                        <p class="text-white/80 text-sm">Full-color football and soccer boards with live scoring, replays, and sponsor rotations.</p>
+                        <span class="photo-card-link">Explore &rarr;</span>
                     </div>
                 </a>
-
-                <a href="/quote" class="product-card rounded-2xl overflow-hidden bg-white border border-gray-100 block">
-                    <div class="h-56 bg-gradient-to-br from-amber-500/10 to-amber-700/10 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-amber-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
-                    </div>
-                    <div class="p-6 text-center">
-                        <h3 class="text-xl font-bold mb-2">Indoor Displays</h3>
-                        <p class="text-gray-500 text-sm">High-resolution indoor LED walls for gyms, churches, retail, and corporate venues.</p>
+                <a href="/baseball-softball-scoreboards" class="photo-card fade-up" style="transition-delay:.1s">
+                    <img width="1200" height="1083" loading="lazy" decoding="async" src="images/projects/rdalebaseball.webp" srcset="images/projects/rdalebaseball-800.webp 800w, images/projects/rdalebaseball.webp 1200w" sizes="(min-width: 768px) 33vw, 100vw" alt="Riverdale High School baseball LED scoreboard" class="photo-card-img" style="object-position:center 30%">
+                    <div class="photo-card-body">
+                        <span class="photo-card-tag">Field</span>
+                        <h3 class="text-2xl font-bold mb-1">Field Scoreboards</h3>
+                        <p class="text-white/80 text-sm">Baseball and softball boards with lineups, pitch count, and line scoring, sun-readable all day.</p>
+                        <span class="photo-card-link">Explore &rarr;</span>
                     </div>
                 </a>
-
-                <a href="/quote" class="product-card rounded-2xl overflow-hidden bg-white border border-gray-100 block">
-                    <div class="h-56 bg-gradient-to-br from-amber-500/10 to-amber-700/10 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-amber-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
-                    </div>
-                    <div class="p-6 text-center">
-                        <h3 class="text-xl font-bold mb-2">Outdoor Displays</h3>
-                        <p class="text-gray-500 text-sm">Weather-resistant IP65-rated outdoor LED signs and displays for any environment.</p>
+                <a href="/basketball-video-boards" class="photo-card fade-up" style="transition-delay:.2s">
+                    <img width="1400" height="1120" loading="lazy" decoding="async" src="images/projects/smithcobball2.webp" srcset="images/projects/smithcobball2-800.webp 800w, images/projects/smithcobball2.webp 1400w" sizes="(min-width: 768px) 33vw, 100vw" alt="Smith County High School gymnasium LED scoreboard" class="photo-card-img">
+                    <div class="photo-card-body">
+                        <span class="photo-card-tag">Indoor</span>
+                        <h3 class="text-2xl font-bold mb-1">Gym &amp; Indoor Displays</h3>
+                        <p class="text-white/80 text-sm">Gym scoreboards, center-hung boards, and fine-pitch video walls for churches and lobbies.</p>
+                        <span class="photo-card-link">Explore &rarr;</span>
                     </div>
                 </a>
             </div>
@@ -319,17 +428,18 @@
     </section>
 
     <!-- Value Proposition -->
-    <section class="py-20 px-6 bg-gradient-to-br from-[#1f2937] via-[#111827] to-[#1f2937] text-white">
-        <div class="max-w-5xl mx-auto text-center fade-up">
-            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+    <section class="value-band py-24 px-6 text-white relative overflow-hidden">
+        <div class="glow glow-a"></div><div class="glow glow-b"></div>
+        <div class="max-w-5xl mx-auto text-center relative">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-up">
                 <span class="gradient-text">High Quality. Competitive Pricing. Top Tier Service.</span>
             </h2>
-            <p class="text-lg text-white/80 max-w-3xl mx-auto mb-16">
+            <p class="text-lg text-white/80 max-w-3xl mx-auto mb-16 fade-up">
                 It's game on with our high-quality LED products that won't bench your wallet, backed by all-star service to keep you winning both on and off the field.
             </p>
 
-            <div class="grid md:grid-cols-3 gap-10">
-                <div class="fade-up">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="value-card fade-up">
                     <div class="feature-icon">
                         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
@@ -337,7 +447,7 @@
                     <p class="text-white/70">Premium LED technology at prices that work for schools, churches, and businesses of all sizes.</p>
                 </div>
 
-                <div class="fade-up">
+                <div class="value-card fade-up" style="transition-delay:.1s">
                     <div class="feature-icon">
                         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
                     </div>
@@ -345,7 +455,7 @@
                     <p class="text-white/70">Sun-readable, weather-resistant displays built to last with vibrant color and crystal-clear resolution.</p>
                 </div>
 
-                <div class="fade-up">
+                <div class="value-card fade-up" style="transition-delay:.2s">
                     <div class="feature-icon">
                         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
                     </div>
@@ -357,47 +467,18 @@
     </section>
 
     <!-- Turnkey Solutions -->
-    <section class="py-20 px-6 bg-white text-gray-900">
-        <div class="max-w-6xl mx-auto text-center fade-up">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">Turnkey Solutions</h2>
-            <p class="text-gray-400 text-lg mb-14">Everything you need, handled from start to finish.</p>
+    <section class="py-24 px-6 bg-white text-gray-900">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-up">Turnkey Solutions</h2>
+            <p class="text-gray-500 text-lg mb-16 fade-up">Everything you need, handled from start to finish.</p>
 
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
-                <div class="turnkey-item p-6 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="w-14 h-14 bg-amber-600/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg">Sales</h3>
-                </div>
-
-                <div class="turnkey-item p-6 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="w-14 h-14 bg-amber-600/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.1-5.1m0 0L11.42 4.97m-5.1 5.1H21M3 21V3"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg">Installation</h3>
-                </div>
-
-                <div class="turnkey-item p-6 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="w-14 h-14 bg-amber-600/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg">Training</h3>
-                </div>
-
-                <div class="turnkey-item p-6 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="w-14 h-14 bg-amber-600/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg">Graphics</h3>
-                </div>
-
-                <div class="turnkey-item p-6 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="w-14 h-14 bg-amber-600/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.1-5.1m0 0L11.42 4.97m-5.1 5.1H21M3 21V3"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg">Service</h3>
-                </div>
-            </div>
+            <ol class="process">
+                <li class="process-step fade-up"><span class="process-num">01</span><h3>Sales</h3><p>Site visit, sizing from the farthest seat, and a detailed quote.</p></li>
+                <li class="process-step fade-up" style="transition-delay:.08s"><span class="process-num">02</span><h3>Installation</h3><p>Steel, cabinets, and data, installed by our own crew.</p></li>
+                <li class="process-step fade-up" style="transition-delay:.16s"><span class="process-num">03</span><h3>Training</h3><p>Hands-on training for your operators on the board and software.</p></li>
+                <li class="process-step fade-up" style="transition-delay:.24s"><span class="process-num">04</span><h3>Graphics</h3><p>Touchdowns, walk-ups, and sponsor loops built in your colors.</p></li>
+                <li class="process-step fade-up" style="transition-delay:.32s"><span class="process-num">05</span><h3>Service</h3><p>24/7 support and maintenance from Smithville, TN.</p></li>
+            </ol>
         </div>
     </section>
 
@@ -409,8 +490,8 @@
             </h2>
             <p class="text-center text-white/70 mb-14 text-lg max-w-2xl mx-auto">Six standard sizes engineered to fit any venue — from training facilities to championship stadiums.</p>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 fade-up">
-                <a href="/quote" class="dark-card rounded-2xl p-7 block">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="/quote" class="dark-card rounded-2xl p-7 block fade-up">
                     <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Starter</div>
                     <div class="flex items-baseline gap-3 mb-2">
                         <span class="text-3xl font-bold">17′ × 10′</span>
@@ -425,7 +506,7 @@
                     <span class="text-amber-400 font-semibold text-sm">Get Quote &rarr;</span>
                 </a>
 
-                <a href="/quote" class="dark-card rounded-2xl p-7 block">
+                <a href="/quote" class="dark-card rounded-2xl p-7 block fade-up">
                     <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Standard</div>
                     <div class="flex items-baseline gap-3 mb-2">
                         <span class="text-3xl font-bold">24′ × 14′</span>
@@ -440,7 +521,7 @@
                     <span class="text-amber-400 font-semibold text-sm">Get Quote &rarr;</span>
                 </a>
 
-                <a href="/quote" class="dark-card rounded-2xl p-7 block">
+                <a href="/quote" class="dark-card rounded-2xl p-7 block fade-up">
                     <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Pro</div>
                     <div class="flex items-baseline gap-3 mb-2">
                         <span class="text-3xl font-bold">27′ × 14′</span>
@@ -455,7 +536,7 @@
                     <span class="text-amber-400 font-semibold text-sm">Get Quote &rarr;</span>
                 </a>
 
-                <a href="/quote" class="dark-card rounded-2xl p-7 block">
+                <a href="/quote" class="dark-card rounded-2xl p-7 block fade-up">
                     <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Elite</div>
                     <div class="flex items-baseline gap-3 mb-2">
                         <span class="text-3xl font-bold">30′ × 17′</span>
@@ -470,7 +551,7 @@
                     <span class="text-amber-400 font-semibold text-sm">Get Quote &rarr;</span>
                 </a>
 
-                <a href="/quote" class="dark-card rounded-2xl p-7 block">
+                <a href="/quote" class="dark-card rounded-2xl p-7 block fade-up">
                     <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Premier</div>
                     <div class="flex items-baseline gap-3 mb-2">
                         <span class="text-3xl font-bold">40′ × 20′</span>
@@ -485,7 +566,7 @@
                     <span class="text-amber-400 font-semibold text-sm">Get Quote &rarr;</span>
                 </a>
 
-                <a href="/quote" class="dark-card rounded-2xl p-7 block">
+                <a href="/quote" class="dark-card rounded-2xl p-7 block fade-up">
                     <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Stadium</div>
                     <div class="flex items-baseline gap-3 mb-2">
                         <span class="text-3xl font-bold">50′ × 23′</span>
@@ -578,52 +659,43 @@
     </section>
 
     <!-- Featured Projects -->
-    <section class="py-20 px-6 bg-gradient-to-br from-gray-50 to-amber-50/30 text-gray-900">
-        <div class="max-w-6xl mx-auto text-center fade-up">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">Featured Projects</h2>
-            <p class="text-gray-400 text-lg mb-14 max-w-2xl mx-auto">See how our LED displays are transforming the game day experience across the country.</p>
+    <section class="py-24 px-6 bg-[#0b1120] text-white">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-up">Featured <span class="gradient-text">Projects</span></h2>
+            <p class="text-white/60 text-lg mb-14 max-w-2xl mx-auto fade-up">Recent LPLED installs, lighting up stadiums and gyms across Tennessee.</p>
 
-            <div class="grid md:grid-cols-3 gap-6 mb-10">
-                <div class="product-card rounded-2xl overflow-hidden bg-white">
-                    <div class="h-48 relative overflow-hidden">
-                        <img width="900" height="1200" loading="lazy" decoding="async" src="images/projects/coppellfball.webp" srcset="images/projects/coppellfball-800.webp 800w, images/projects/coppellfball.webp 900w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="w-full h-full object-cover" alt="Coppell ISD" style="object-position: center 5%">
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <a href="/projects" class="photo-card photo-card-sm fade-up">
+                    <img width="1160" height="878" loading="lazy" decoding="async" src="images/projects/siegelfball2.webp" srcset="images/projects/siegelfball2-800.webp 800w, images/projects/siegelfball2.webp 1160w" sizes="(min-width: 768px) 33vw, 100vw" alt="Siegel High School football LED video board" class="photo-card-img">
+                    <div class="photo-card-body text-left">
+                        <span class="photo-card-tag">Football &middot; Soccer</span>
+                        <h3 class="text-xl font-bold">Siegel High School</h3>
+                        <p class="text-white/70 text-sm">Murfreesboro, TN &middot; 50&prime; &times; 23&prime;</p>
                     </div>
-                    <div class="p-5 text-left">
-                        <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider">Football</span>
-                        <h3 class="text-lg font-bold mt-1">Coppell ISD</h3>
-                        <p class="text-gray-400 text-sm">Coppell, TX</p>
+                </a>
+                <a href="/projects" class="photo-card photo-card-sm fade-up">
+                    <img width="1400" height="840" loading="lazy" decoding="async" src="images/projects/seymour-v3.webp" srcset="images/projects/seymour-v3-800.webp 800w, images/projects/seymour-v3.webp 1400w" sizes="(min-width: 768px) 33vw, 100vw" alt="Seymour High School Eagles football LED video board" class="photo-card-img">
+                    <div class="photo-card-body text-left">
+                        <span class="photo-card-tag">Football &middot; Soccer</span>
+                        <h3 class="text-xl font-bold">Seymour High School</h3>
+                        <p class="text-white/70 text-sm">Seymour, TN &middot; 30&prime; &times; 17&prime;</p>
                     </div>
-                </div>
-
-                <div class="product-card rounded-2xl overflow-hidden bg-white">
-                    <div class="h-48 relative overflow-hidden">
-                        <img width="1125" height="930" loading="lazy" decoding="async" src="images/projects/coppellbball.webp" srcset="images/projects/coppellbball-800.webp 800w, images/projects/coppellbball.webp 1125w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="w-full h-full object-cover" alt="Coppell ISD Basketball">
+                </a>
+                <a href="/projects" class="photo-card photo-card-sm fade-up">
+                    <img width="1119" height="1400" loading="lazy" decoding="async" src="images/projects/friendshipfball.webp" srcset="images/projects/friendshipfball-800.webp 800w, images/projects/friendshipfball.webp 1119w" sizes="(min-width: 768px) 33vw, 100vw" alt="Friendship Christian School Commanders football LED video board" class="photo-card-img" style="object-position:center 30%">
+                    <div class="photo-card-body text-left">
+                        <span class="photo-card-tag">Football &middot; Soccer</span>
+                        <h3 class="text-xl font-bold">Friendship Christian School</h3>
+                        <p class="text-white/70 text-sm">Lebanon, TN &middot; 33&prime; &times; 17&prime;</p>
                     </div>
-                    <div class="p-5 text-left">
-                        <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider">Basketball</span>
-                        <h3 class="text-lg font-bold mt-1">Coppell ISD</h3>
-                        <p class="text-gray-400 text-sm">Coppell, TX</p>
-                    </div>
-                </div>
-
-                <div class="product-card rounded-2xl overflow-hidden bg-white">
-                    <div class="h-48 relative overflow-hidden">
-                        <img width="1200" height="1083" loading="lazy" decoding="async" src="images/projects/rdalebaseball.webp" srcset="images/projects/rdalebaseball-800.webp 800w, images/projects/rdalebaseball.webp 1200w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="w-full h-full object-cover" alt="Riverdale Baseball" style="object-position: center 30%">
-                    </div>
-                    <div class="p-5 text-left">
-                        <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider">Baseball</span>
-                        <h3 class="text-lg font-bold mt-1">Riverdale High School</h3>
-                        <p class="text-gray-400 text-sm">Murfreesboro, TN</p>
-                    </div>
-                </div>
+                </a>
             </div>
 
-            <a href="/projects" class="cta-outline px-8 py-3 rounded-full font-semibold inline-block text-lg">
+            <a href="/projects" class="cta-ghost px-8 py-3 rounded-full font-semibold inline-block text-lg fade-up">
                 View All Projects &rarr;
             </a>
         </div>
     </section>
-
 
     <!-- CTA Section -->
     <section class="py-20 px-6 bg-gradient-to-br from-[#1f2937] via-[#111827] to-[#0f172a] text-white">
@@ -697,27 +769,46 @@
     </footer>
 
     <script>
-        // Hero slideshow — slide 1 loads with the page; the rest load after it,
-        // and a slide only rotates in once its image has finished downloading.
+        // Hero video: poster paints first; the reel loads after the page does,
+        // and is skipped for reduced-motion and data-saver users.
         (function() {
-            const slides = Array.from(document.querySelectorAll('.hero-slide'));
-            const loadRest = () => slides.forEach(img => {
-                if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-                if (img.dataset.src) img.src = img.dataset.src;
-            });
-            if (document.readyState === 'complete') loadRest();
-            else window.addEventListener('load', loadRest, { once: true });
-            let current = 0;
-            setInterval(() => {
-                let next = (current + 1) % slides.length;
-                while (next !== current && !(slides[next].currentSrc && slides[next].complete)) {
-                    next = (next + 1) % slides.length;
-                }
-                if (next === current) return;
-                slides[current].classList.remove('active');
-                slides[next].classList.add('active');
-                current = next;
-            }, 4000);
+            const v = document.getElementById('hero-video');
+            if (!v) return;
+            const saveData = navigator.connection && navigator.connection.saveData;
+            if (saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const start = () => {
+                v.src = v.dataset.src;
+                v.addEventListener('playing', () => v.classList.add('playing'), { once: true });
+                v.play().catch(() => {});
+            };
+            if (document.readyState === 'complete') start();
+            else window.addEventListener('load', start, { once: true });
+        })();
+
+        // Count-up stats
+        (function() {
+            const fmt = n => n.toLocaleString('en-US');
+            const io = new IntersectionObserver(entries => entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                io.unobserve(e.target);
+                const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+                const t0 = performance.now(), dur = 1400;
+                const tick = t => {
+                    const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+                    el.innerHTML = fmt(Math.round(end * eased)) + suf;
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            }), { threshold: 0.5 });
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+                document.querySelectorAll('.stat-num[data-count]').forEach(el => io.observe(el));
+        })();
+
+        // Nav shadow once scrolled
+        (function() {
+            const nav = document.querySelector('nav');
+            const on = () => nav.classList.toggle('scrolled', scrollY > 10);
+            addEventListener('scroll', on, { passive: true }); on();
         })();
 
         // Scroll fade-in
